@@ -7,43 +7,106 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Sporty Primary: Electric Purple-Blue
         primary: {
-          50: '#f0f7ff',
-          100: '#e0effe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c3d66',
+          50: '#f3e8ff',
+          100: '#e9d5ff',
+          200: '#d8b4fe',
+          300: '#c084fc',
+          400: '#a855f7',
+          500: '#9333ea',
+          600: '#7e22ce',
+          700: '#6b21a8',
+          800: '#581c87',
+          900: '#3f0f5c',
         },
+        // Sporty Accent: Electric Orange (Energy)
+        accent: {
+          50: '#fff7ed',
+          100: '#ffedd5',
+          200: '#fed7aa',
+          300: '#fdba74',
+          400: '#fb923c',
+          500: '#f97316',
+          600: '#ea580c',
+          700: '#c2410c',
+          800: '#9a3412',
+          900: '#7c2d12',
+        },
+        // Success: Neon Green
         success: {
           50: '#f0fdf4',
+          400: '#4ade80',
           500: '#22c55e',
           600: '#16a34a',
+          700: '#15803d',
         },
+        // Warning: Electric Yellow
         warning: {
-          50: '#fffbeb',
+          50: '#fefce8',
+          400: '#facc15',
           500: '#eab308',
           600: '#ca8a04',
+          700: '#a16207',
         },
+        // Danger: Hot Red
         danger: {
           50: '#fef2f2',
+          400: '#f87171',
           500: '#ef4444',
           600: '#dc2626',
+          700: '#b91c1c',
+        },
+        // Neutral: Dark Charcoal
+        neutral: {
+          50: '#f9fafb',
+          100: '#f3f4f6',
+          200: '#e5e7eb',
+          300: '#d1d5db',
+          400: '#9ca3af',
+          500: '#6b7280',
+          600: '#4b5563',
+          700: '#374151',
+          800: '#1f2937',
+          900: '#111827',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        heading: ['Poppins', 'sans-serif'],
       },
       spacing: {
         'safe-top': 'max(1rem, env(safe-area-inset-top))',
         'safe-bottom': 'max(1rem, env(safe-area-inset-bottom))',
+        'safe-left': 'max(1rem, env(safe-area-inset-left))',
+        'safe-right': 'max(1rem, env(safe-area-inset-right))',
       },
       borderRadius: {
         xl: '1rem',
+        '2xl': '1.5rem',
+      },
+      backgroundImage: {
+        'gradient-sporty': 'linear-gradient(135deg, #9333ea 0%, #f97316 100%)',
+        'gradient-neon': 'linear-gradient(135deg, #7e22ce 0%, #22c55e 100%)',
+        'gradient-dark': 'linear-gradient(135deg, #1f2937 0%, #111827 100%)',
+      },
+      boxShadow: {
+        'glow': '0 0 20px rgba(147, 51, 234, 0.3)',
+        'glow-orange': '0 0 20px rgba(249, 115, 22, 0.3)',
+      },
+      animation: {
+        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'bounce-soft': 'bounce-soft 1s infinite',
+      },
+      keyframes: {
+        'pulse-glow': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.7' },
+        },
+        'bounce-soft': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-0.5rem)' },
+        },
       },
     },
   },

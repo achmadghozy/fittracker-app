@@ -48,26 +48,28 @@ const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="px-4 pt-6 pb-32">
-      <h1 className="section-title">Settings</h1>
+    <div className="px-4 md:px-6 pt-6 pb-8 space-y-6">
+      <h1 className="section-title">⚙️ Settings</h1>
 
       {/* App Preferences */}
-      <div className="mb-8">
-        <h3 className="section-subtitle">Preferences</h3>
+      <div className="space-y-3">
+        <h3 className="section-subtitle">
+          <span>🎨</span> Preferences
+        </h3>
         
-        <div className="card p-4 space-y-6">
+        <div className="card-primary card p-5 space-y-5">
           {/* Weight Unit */}
           <div>
-            <p className="font-medium text-gray-900 mb-3">Weight Unit</p>
-            <div className="flex gap-3">
+            <p className="font-bold text-white text-sm mb-3">Weight Unit</p>
+            <div className="flex gap-2">
               {(['kg', 'lbs'] as const).map(unit => (
                 <button
                   key={unit}
                   onClick={() => handleWeightUnitChange(unit)}
-                  className={`flex-1 py-2 px-4 rounded-lg font-medium transition-colors ${
+                  className={`flex-1 py-2 px-4 rounded-lg font-black uppercase text-xs tracking-tight transition-all ${
                     preferences.weightUnit === unit
-                      ? 'bg-primary-600 text-white'
-                      : 'bg-gray-200 text-gray-900 hover:bg-gray-300'
+                      ? 'bg-primary-600 text-white shadow-glow'
+                      : 'bg-neutral-800 text-neutral-400 hover:bg-neutral-700'
                   }`}
                 >
                   {unit.toUpperCase()}
@@ -80,20 +82,19 @@ const SettingsPage: React.FC = () => {
 
           {/* Theme */}
           <div>
-            <p className="font-medium text-gray-900 mb-3">Theme</p>
-            <div className="flex gap-3">
+            <p className="font-bold text-white text-sm mb-3">Theme</p>
+            <div className="flex gap-2">
               {(['light', 'dark', 'system'] as const).map(theme => (
                 <button
                   key={theme}
                   onClick={() => handleThemeChange(theme)}
-                  className={`flex-1 py-2 px-3 rounded-lg font-medium text-sm transition-colors ${
+                  className={`flex-1 py-2 px-3 rounded-lg font-black text-sm transition-all ${
                     preferences.theme === theme
-                      ? 'bg-primary-600 text-white'
-                      : 'bg-gray-200 text-gray-900 hover:bg-gray-300'
+                      ? 'bg-primary-600 text-white shadow-glow'
+                      : 'bg-neutral-800 text-neutral-400 hover:bg-neutral-700'
                   }`}
                 >
                   {theme === 'light' ? '☀️' : theme === 'dark' ? '🌙' : '⚙️'}
-                  <span className="block text-xs capitalize">{theme}</span>
                 </button>
               ))}
             </div>
@@ -102,30 +103,28 @@ const SettingsPage: React.FC = () => {
           <div className="divider"></div>
 
           {/* Notifications */}
-          <div>
-            <div className="flex justify-between items-center">
-              <p className="font-medium text-gray-900">Notifications</p>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={preferences.notificationsEnabled}
-                  onChange={e => handleNotificationsChange(e.target.checked)}
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
-              </label>
-            </div>
+          <div className="flex justify-between items-center">
+            <p className="font-bold text-white text-sm">Notifications</p>
+            <label className="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                checked={preferences.notificationsEnabled}
+                onChange={e => handleNotificationsChange(e.target.checked)}
+                className="sr-only peer"
+              />
+              <div className="w-11 h-6 bg-neutral-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+            </label>
           </div>
 
           <div className="divider"></div>
 
           {/* Start Day */}
           <div>
-            <p className="font-medium text-gray-900 mb-3">Week Starts On</p>
+            <p className="font-bold text-white text-sm mb-3">Week Starts On</p>
             <select
               value={preferences.startDay}
               onChange={e => updatePreferences({ startDay: e.target.value as 'monday' | 'sunday' })}
-              className="input"
+              className="input bg-neutral-800 text-white border-primary-500"
             >
               <option value="monday">Monday</option>
               <option value="sunday">Sunday</option>
@@ -136,11 +135,11 @@ const SettingsPage: React.FC = () => {
 
           {/* Language */}
           <div>
-            <p className="font-medium text-gray-900 mb-3">Language</p>
+            <p className="font-bold text-white text-sm mb-3">Language</p>
             <select
               value={preferences.language}
               onChange={e => updatePreferences({ language: e.target.value })}
-              className="input"
+              className="input bg-neutral-800 text-white border-primary-500"
             >
               <option value="en">English</option>
               <option value="es">Español</option>
@@ -153,43 +152,48 @@ const SettingsPage: React.FC = () => {
       </div>
 
       {/* Data Statistics */}
-      <div className="mb-8">
-        <h3 className="section-subtitle">Data Summary</h3>
+      <div className="space-y-3">
+        <h3 className="section-subtitle">
+          <span>📊</span> Data Summary
+        </h3>
         
-        <div className="grid grid-cols-3 gap-3">
-          <div className="card p-4 text-center">
-            <div className="text-3xl font-bold text-primary-600">{workoutSessions.length}</div>
-            <div className="text-xs text-gray-600 mt-1">Workouts</div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="card-primary card p-4 text-center animate-pop">
+            <div className="text-4xl font-black text-primary-400">{workoutSessions.length}</div>
+            <div className="text-xs text-primary-300 mt-1 font-black uppercase tracking-tight">Workouts</div>
           </div>
           
-          <div className="card p-4 text-center">
-            <div className="text-3xl font-bold text-success-600">{mealEntries.length}</div>
-            <div className="text-xs text-gray-600 mt-1">Meals</div>
+          <div className="card-primary card p-4 text-center animate-pop" style={{ animationDelay: '0.1s' }}>
+            <div className="text-4xl font-black text-success-400">{mealEntries.length}</div>
+            <div className="text-xs text-success-300 mt-1 font-black uppercase tracking-tight">Meals</div>
           </div>
           
-          <div className="card p-4 text-center">
-            <div className="text-3xl font-bold text-warning-600">{photos.length}</div>
-            <div className="text-xs text-gray-600 mt-1">Photos</div>
+          <div className="card-primary card p-4 text-center animate-pop" style={{ animationDelay: '0.2s' }}>
+            <div className="text-4xl font-black text-accent-400">{photos.length}</div>
+            <div className="text-xs text-accent-300 mt-1 font-black uppercase tracking-tight">Photos</div>
           </div>
         </div>
       </div>
 
       {/* Data Management */}
-      <div className="mb-8">
-        <h3 className="section-subtitle">Data Management</h3>
+      <div className="space-y-3">
+        <h3 className="section-subtitle">
+          <span>💾</span> Data Management
+        </h3>
         
-        <div className="card p-4 space-y-3">
-          <div className="text-sm text-gray-600">
-            <p className="mb-2">💾 Your data is stored locally on this device using IndexedDB.</p>
-            <p className="mb-2">🔐 When paid features become available, you'll have the option to sync with our servers.</p>
-            <p>📱 Data persists across app sessions and browser updates.</p>
+        <div className="card-primary card p-5 space-y-4">
+          <div className="text-sm text-neutral-300 space-y-2">
+            <p className="font-semibold">✅ Local Storage</p>
+            <p className="text-xs text-neutral-400">Data is stored locally on your device using IndexedDB</p>
+            <p className="text-xs text-neutral-400 pt-2">🔐 & nbsp; When paid features are available, you can opt to sync with our servers</p>
+            <p className="text-xs text-neutral-400 pt-2">📱 & nbsp; Data persists across browser updates and sessions</p>
           </div>
 
           <div className="divider"></div>
 
           <button
             onClick={() => resetPreferences()}
-            className="btn-secondary w-full"
+            className="btn-secondary w-full font-black uppercase tracking-tight"
           >
             Reset Preferences
           </button>
@@ -197,21 +201,23 @@ const SettingsPage: React.FC = () => {
       </div>
 
       {/* About */}
-      <div className="mb-8">
-        <h3 className="section-subtitle">About</h3>
+      <div className="space-y-3">
+        <h3 className="section-subtitle">
+          <span>ℹ️</span> About
+        </h3>
         
-        <div className="card p-4 space-y-3 text-center">
-          <h4 className="font-bold text-xl text-primary-600">FitTracker</h4>
-          <p className="text-sm text-gray-600">Progressive Web App for Fitness Progression</p>
-          <p className="text-xs text-gray-500">Version 1.0.0</p>
+        <div className="card-accent card p-5 space-y-3 text-center">
+          <h4 className="font-black text-2xl text-primary-400">💪 FitTracker</h4>
+          <p className="text-sm text-neutral-300 font-semibold">Progressive Web App for Fitness Progression</p>
+          <p className="text-xs text-neutral-400 font-bold">Version 1.0.0</p>
           
           <div className="divider"></div>
 
-          <p className="text-xs text-gray-600">
-            ✨ Features: Gym Progression • Calorie Tracking • Progress Photos • Workout Plans
+          <p className="text-xs text-neutral-300 font-semibold">
+            🏋️ Gym Progression • 🔥 Calorie Tracking • 📸 Progress Photos • 📋 Workout Plans
           </p>
 
-          <p className="text-xs text-gray-500 mt-4">
+          <p className="text-xs text-neutral-500 mt-3">
             Made with ❤️ for fitness enthusiasts • © 2025
           </p>
         </div>

@@ -46,89 +46,125 @@ const Dashboard: React.FC = () => {
   const lastPhoto = photos.length > 0 ? photos[0] : null;
 
   return (
-    <div className="px-4 pt-6 pb-32">
+    <div className="px-4 pt-6 pb-8 md:px-6 space-y-6">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">FitTracker</h1>
-        <p className="text-gray-600 mt-1">Week {weekNumber}, {new Date().getFullYear()}</p>
+      <div className="space-y-2">
+        <h1 className="section-title">🏋️ FitTracker</h1>
+        <p className="text-neutral-400 text-sm font-semibold">Week {weekNumber}, {new Date().getFullYear()}</p>
       </div>
 
-      {/* Quick Stats Cards */}
-      <div className="grid grid-cols-3 gap-3 mb-8">
-        <div className="card p-4">
-          <div className="text-gray-600 text-xs font-medium mb-1">Workouts</div>
-          <div className="text-2xl font-bold text-primary-600">{todayStats.workouts}</div>
-          <div className="text-xs text-gray-500 mt-1">Today</div>
-        </div>
-        
-        <div className="card p-4">
-          <div className="text-gray-600 text-xs font-medium mb-1">Calories</div>
-          <div className="text-2xl font-bold text-success-600">{todayStats.calories}</div>
-          <div className="text-xs text-gray-500 mt-1">Today</div>
+      {/* Quick Stats - Energy Bars */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {/* Workout Energy */}
+        <div className="card-primary card p-5 animate-pop">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-2xl">💪</span>
+            <span className="text-xs font-black text-primary-400 uppercase tracking-tight">Workouts</span>
+          </div>
+          <div className="stat-value text-3xl mb-2">{todayStats.workouts}</div>
+          <div className="energy-bar">
+            <div className="energy-bar-fill" style={{ width: `${Math.min(100, todayStats.workouts * 25)}%` }}></div>
+          </div>
+          <p className="stat-label">Today</p>
         </div>
 
-        <div className="card p-4">
-          <div className="text-gray-600 text-xs font-medium mb-1">Photos</div>
-          <div className="text-2xl font-bold text-warning-600">{todayStats.photos}</div>
-          <div className="text-xs text-gray-500 mt-1">Today</div>
+        {/* Calories Energy */}
+        <div className="card-primary card p-5 animate-pop" style={{ animationDelay: '0.1s' }}>
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-2xl">🔥</span>
+            <span className="text-xs font-black text-accent-400 uppercase tracking-tight">Calories</span>
+          </div>
+          <div className="stat-value text-2xl mb-2">{todayStats.calories}</div>
+          <div className="energy-bar">
+            <div className="energy-bar-fill bg-gradient-to-r from-accent-500 to-accent-600" style={{ width: `${Math.min(100, (todayStats.calories / 2500) * 100)}%` }}></div>
+          </div>
+          <p className="stat-label">Target: 2500</p>
+        </div>
+
+        {/* Photos Energy */}
+        <div className="card-primary card p-5 animate-pop" style={{ animationDelay: '0.2s' }}>
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-2xl">📸</span>
+            <span className="text-xs font-black text-success-400 uppercase tracking-tight">Progress</span>
+          </div>
+          <div className="stat-value text-3xl mb-2">{todayStats.photos}</div>
+          <div className="energy-bar">
+            <div className="energy-bar-fill bg-gradient-to-r from-success-500 to-success-600" style={{ width: `${todayStats.photos > 0 ? 100 : 0}%` }}></div>
+          </div>
+          <p className="stat-label">Logged</p>
         </div>
       </div>
 
       {/* Recent Workouts */}
-      <div className="mb-8">
-        <h2 className="section-subtitle">Recent Workouts</h2>
-        {recentWorkouts.length > 0 ? (
-          <div className="space-y-3">
-            {recentWorkouts.map(session => (
-              <div key={session.id} className="card p-4">
+      {recentWorkouts.length > 0 && (
+        <div className="space-y-3">
+          <h2 className="section-subtitle">
+            <span>🔥</span> Recent Pushes
+          </h2>
+          <div className="space-y-2">
+            {recentWorkouts.slice(0, 3).map((session, idx) => (
+              <div key={session.id} className="card-hover card p-4 animate-slide-up" style={{ animationDelay: `${idx * 0.1}s` }}>
                 <div className="flex justify-between items-start">
-                  <div>
-                    <p className="font-medium text-gray-900">{session.movementId}</p>
-                    <p className="text-sm text-gray-600">{session.sets.length} sets</p>
+                  <div className="flex-1">
+                    <p className="font-bold text-white text-sm">{session.movementId}</p>
+                    <p className="text-xs text-neutral-400 mt-1">
+                      {session.sets.length} sets × {session.sets.map(s => s.reps).join(', ')} reps
+                    </p>
                   </div>
-                  <span className="text-xs bg-primary-100 text-primary-800 px-2 py-1 rounded">
-                    {formatDate(session.date)}
+                  <span className="badge text-xs bg-primary-600 text-white whitespace-nowrap ml-2">
+                    {formatDate(session.date).split(',')[0]}
                   </span>
                 </div>
               </div>
             ))}
           </div>
-        ) : (
-          <div className="card p-8 text-center">
-            <p className="text-gray-600">No recent workouts</p>
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Latest Photo */}
       {lastPhoto && (
-        <div className="mb-8">
-          <h2 className="section-subtitle">Latest Progress Photo</h2>
-          <div className="card overflow-hidden">
-            <div className="bg-gray-200 w-full h-80">
+        <div className="space-y-3">
+          <h2 className="section-subtitle">
+            <span>📸</span> Latest Progress
+          </h2>
+          <div className="card overflow-hidden animate-pop">
+            <div className="bg-neutral-700 w-full aspect-square overflow-hidden">
               <img
                 src={lastPhoto.imageData}
                 alt="Latest progress"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
               />
             </div>
-            <div className="p-4">
-              <p className="text-sm text-gray-600">{formatDate(lastPhoto.date)}</p>
-              {lastPhoto.notes && <p className="text-gray-800 mt-2">{lastPhoto.notes}</p>}
+            <div className="p-4 bg-neutral-800">
+              <p className="text-xs text-neutral-400 font-semibold">{formatDate(lastPhoto.date)}</p>
+              {lastPhoto.notes && <p className="text-white text-sm mt-2 font-medium">{lastPhoto.notes}</p>}
             </div>
           </div>
         </div>
       )}
 
-      {/* App Features Overview */}
-      <div className="mb-8">
-        <h2 className="section-subtitle">Features</h2>
-        <div className="space-y-2">
-          <p className="text-sm text-gray-600">✅ Track daily workouts with progressive overload</p>
-          <p className="text-sm text-gray-600">✅ Monitor caloric intake and macros</p>
-          <p className="text-sm text-gray-600">✅ Log visual progress with photos</p>
-          <p className="text-sm text-gray-600">✅ Predefined workout plans</p>
-          <p className="text-sm text-gray-600">✅ Custom workout creation</p>
+      {/* Features Overview */}
+      <div className="space-y-3">
+        <h2 className="section-subtitle">
+          <span>⚡</span> Features
+        </h2>
+        <div className="card p-5 space-y-3">
+          <div className="flex items-center gap-3">
+            <span className="text-lg">✅</span>
+            <span className="text-sm text-neutral-300">Log daily workouts with progressive overload</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-lg">✅</span>
+            <span className="text-sm text-neutral-300">Track caloric intake & macros</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-lg">✅</span>
+            <span className="text-sm text-neutral-300">Monitor visual transformation</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-lg">✅</span>
+            <span className="text-sm text-neutral-300">Build custom workout plans</span>
+          </div>
         </div>
       </div>
     </div>
@@ -136,3 +172,4 @@ const Dashboard: React.FC = () => {
 };
 
 export default Dashboard;
+

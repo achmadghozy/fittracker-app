@@ -77,19 +77,24 @@ function App() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-gradient-to-br from-primary-600 to-primary-800">
+      <div className="flex items-center justify-center h-screen bg-gradient-sporty">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-white mx-auto mb-4"></div>
-          <h1 className="text-3xl font-bold text-white">FitTracker</h1>
-          <p className="text-primary-100 mt-2">Loading your fitness data...</p>
+          <div className="animate-spin rounded-full h-20 w-20 border-4 border-white/20 border-t-white mx-auto mb-6"></div>
+          <h1 className="text-4xl md:text-5xl font-black text-white mb-2">FitTracker</h1>
+          <p className="text-white/80 mt-2 font-semibold">Unlocking your potential...</p>
+          <div className="flex gap-1 justify-center mt-4">
+            <div className="h-1 w-1 rounded-full bg-white/60 animate-pulse"></div>
+            <div className="h-1 w-1 rounded-full bg-white/60 animate-pulse animation-delay-100"></div>
+            <div className="h-1 w-1 rounded-full bg-white/60 animate-pulse animation-delay-200"></div>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <main className="flex flex-col h-screen bg-gray-50">
-      <div className="flex-1 overflow-y-auto pb-20">
+    <main className="flex flex-col h-screen w-screen bg-gradient-to-br from-neutral-900 to-neutral-950 overflow-hidden">
+      <div className="flex-1 overflow-y-auto pb-28 md:pb-20 scrollbar-thin scrollbar-track-neutral-900 scrollbar-thumb-primary-600">
         {currentPage === 'dashboard' && <Dashboard />}
         {currentPage === 'workout' && <WorkoutPage />}
         {currentPage === 'calorie' && <CaloriePage />}

@@ -47,19 +47,19 @@ const WorkoutPage: React.FC = () => {
   };
 
   return (
-    <div className="px-4 pt-6 pb-32">
-      <h1 className="section-title">Gym Progression Tracker</h1>
+    <div className="px-4 md:px-6 pt-6 pb-8 space-y-6">
+      <h1 className="section-title">💪 Gym Progression</h1>
 
       {/* View Tabs */}
-      <div className="flex gap-2 mb-6 border-b border-gray-200">
+      <div className="flex gap-2 border-b border-neutral-700">
         {(['plans', 'movements', 'sessions'] as const).map(v => (
           <button
             key={v}
             onClick={() => setView(v)}
-            className={`py-2 px-4 font-medium border-b-2 transition-colors ${
+            className={`py-3 px-4 font-bold uppercase text-xs tracking-tight border-b-2 transition-all ${
               view === v
-                ? 'text-primary-600 border-primary-600'
-                : 'text-gray-600 border-transparent hover:text-gray-900'
+                ? 'text-primary-400 border-primary-500 shadow-glow'
+                : 'text-neutral-500 border-transparent hover:text-neutral-300'
             }`}
           >
             {v === 'plans' ? '📋 Plans' : v === 'movements' ? '💪 Movements' : '📈 Sessions'}
@@ -69,71 +69,75 @@ const WorkoutPage: React.FC = () => {
 
       {/* Workout Plans View */}
       {view === 'plans' && (
-        <div>
+        <div className="space-y-6">
           {activePlan && (
-            <div className="card p-4 bg-primary-50 border-primary-200 mb-6">
-              <p className="text-sm text-primary-600 font-medium">Active Plan</p>
-              <h3 className="text-lg font-bold text-primary-900">{activePlan.name}</h3>
-              <p className="text-sm text-primary-700 mt-1">{activePlan.type} • {activePlan.duration} week</p>
+            <div className="card-primary card p-5 border border-primary-500 shadow-glow animate-pop">
+              <p className="text-xs font-black text-primary-400 uppercase tracking-tight mb-1">🎯 Active Plan</p>
+              <h3 className="text-xl font-black text-white">{activePlan.name}</h3>
+              <p className="text-sm text-primary-300 mt-2 font-semibold">{activePlan.type} • {activePlan.duration} week</p>
             </div>
           )}
 
-          <div className="mb-6">
-            <h3 className="section-subtitle">Predefined Plans</h3>
-            <div className="space-y-3">
-              {PREDEFINED_PLANS.map(plan => (
-                <div key={plan.name} className="card p-4">
-                  <h4 className="font-semibold text-gray-900">{plan.name}</h4>
-                  <p className="text-sm text-gray-600 mt-1">{plan.description}</p>
-                  <p className="text-xs text-gray-500 mt-2">{plan.duration}-week cycle</p>
-                </div>
-              ))}
-            </div>
+          <div className="space-y-3">
+            <h3 className="section-subtitle">
+              <span>📋</span> Predefined Plans
+            </h3>
+            {PREDEFINED_PLANS.map((plan, idx) => (
+              <div key={plan.name} className="card-hover card p-4 animate-slide-up" style={{ animationDelay: `${idx * 0.05}s` }}>
+                <h4 className="font-bold text-white">{plan.name}</h4>
+                <p className="text-xs text-neutral-400 mt-2">{plan.description}</p>
+                <p className="text-xs text-neutral-500 mt-2 font-semibold">{plan.duration}-week cycle</p>
+              </div>
+            ))}
           </div>
 
-          <div className="mb-6">
-            <h3 className="section-subtitle">Custom Plans</h3>
+          <div className="space-y-3">
+            <h3 className="section-subtitle">
+              <span>⚙️</span> Custom Plans
+            </h3>
             {plans.length > 0 ? (
-              <div className="space-y-3">
-                {plans.map(plan => (
-                  <div key={plan.id} className="card p-4">
+              <div className="space-y-2">
+                {plans.map((plan, idx) => (
+                  <div key={plan.id} className="card-hover card p-4 animate-slide-up" style={{ animationDelay: `${idx * 0.05}s` }}>
                     <div className="flex justify-between items-start">
                       <div>
-                        <h4 className="font-semibold text-gray-900">{plan.name}</h4>
-                        <p className="text-sm text-gray-600">{plan.type}</p>
+                        <h4 className="font-bold text-white">{plan.name}</h4>
+                        <p className="text-xs text-neutral-400 mt-1 font-semibold">{plan.type}</p>
                       </div>
                       {plan.isActive && (
-                        <span className="text-xs bg-success-100 text-success-800 px-2 py-1 rounded">Active</span>
+                        <span className="badge text-xs bg-success-600 text-white font-bold">ACTIVE</span>
                       )}
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-gray-600 text-center py-4">No custom plans yet</p>
+              <div className="card p-6 text-center">
+                <p className="text-neutral-400 font-semibold">No custom plans yet</p>
+              </div>
             )}
           </div>
 
           <button
             onClick={() => setShowNewPlan(!showNewPlan)}
-            className="btn-primary w-full"
+            className={`btn-primary w-full font-black uppercase tracking-tight ${showNewPlan ? 'bg-danger-600 hover:bg-danger-700' : ''}`}
           >
             {showNewPlan ? '✕ Cancel' : '+ Create New Plan'}
           </button>
 
           {showNewPlan && (
-            <div className="card p-4 mt-4">
+            <div className="card-primary card p-5 space-y-4 animate-pop">
               <input
                 type="text"
                 placeholder="Plan Name (optional)"
                 value={planData.name}
                 onChange={e => setPlanData({ ...planData, name: e.target.value })}
-                className="input mb-4"
+                className="input bg-neutral-800 text-white placeholder-neutral-500 border-primary-500"
               />
               <select
                 value={planData.type}
                 onChange={e => setPlanData({ ...planData, type: e.target.value as any })}
-                className="input mb-4"
+                className="input bg-neutral-800 text-white border-primary-500"
               >
                 <option value="PPL">Push Pull Legs</option>
                 <option value="PushPull">Push Pull</option>
@@ -143,7 +147,7 @@ const WorkoutPage: React.FC = () => {
               </select>
               <button
                 onClick={handleCreatePlan}
-                className="btn-primary w-full"
+                className="btn-primary w-full font-black uppercase tracking-tight"
               >
                 Create Plan
               </button>
@@ -154,45 +158,48 @@ const WorkoutPage: React.FC = () => {
 
       {/* Movements View */}
       {view === 'movements' && (
-        <div>
-          <h3 className="section-subtitle">Available Movements</h3>
-          <div className="space-y-3 mb-6">
-            {(movements.length > 0 ? movements : DEFAULT_WORKOUT_MOVEMENTS).map(movement => (
-              <div
-                key={movement.id}
-                className="card p-4 cursor-pointer hover:shadow-md transition-shadow"
-              >
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h4 className="font-semibold text-gray-900">{movement.name}</h4>
-                    <p className="text-xs text-gray-600 mt-1">{movement.muscleGroup}</p>
-                  </div>
-                  <span className="text-2xl">💪</span>
+        <div className="space-y-3">
+          <h3 className="section-subtitle">
+            <span>💪</span> Available Movements
+          </h3>
+          {(movements.length > 0 ? movements : DEFAULT_WORKOUT_MOVEMENTS).map((movement, idx) => (
+            <div
+              key={movement.id}
+              className="card-hover card p-4 cursor-pointer animate-slide-up"
+              style={{ animationDelay: `${idx * 0.02}s` }}
+            >
+              <div className="flex justify-between items-start">
+                <div>
+                  <h4 className="font-bold text-white">{movement.name}</h4>
+                  <p className="text-xs text-neutral-400 mt-1 font-semibold uppercase tracking-tight">{movement.muscleGroup}</p>
                 </div>
+                <span className="text-2xl">💪</span>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       )}
 
       {/* Sessions View */}
       {view === 'sessions' && (
-        <div>
-          <h3 className="section-subtitle">Workout Sessions</h3>
+        <div className="space-y-3">
+          <h3 className="section-subtitle">
+            <span>📈</span> Workout Sessions
+          </h3>
           {sessions.length > 0 ? (
-            <div className="space-y-3">
-              {sessions.slice(0, 20).map(session => (
-                <div key={session.id} className="card p-4">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <p className="font-medium text-gray-900">{session.movementId}</p>
-                      <p className="text-sm text-gray-600 mt-1">
+            <div className="space-y-2">
+              {sessions.slice(0, 20).map((session, idx) => (
+                <div key={session.id} className="card-hover card p-4 animate-slide-up" style={{ animationDelay: `${idx * 0.02}s` }}>
+                  <div className="flex justify-between items-start gap-3">
+                    <div className="flex-1">
+                      <p className="font-bold text-white text-sm">{session.movementId}</p>
+                      <p className="text-xs text-neutral-400 mt-1 font-semibold">
                         {session.sets.length} sets • {session.sets.map(s => s.reps).join(', ')} reps
                       </p>
-                      {session.notes && <p className="text-xs text-gray-500 mt-1">{session.notes}</p>}
+                      {session.notes && <p className="text-xs text-neutral-500 mt-2">{session.notes}</p>}
                     </div>
-                    <span className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded whitespace-nowrap">
-                      {formatDate(session.date)}
+                    <span className="badge text-xs bg-primary-600 text-white font-bold whitespace-nowrap">
+                      {formatDate(session.date).split(',')[0]}
                     </span>
                   </div>
                 </div>
@@ -200,7 +207,7 @@ const WorkoutPage: React.FC = () => {
             </div>
           ) : (
             <div className="card p-8 text-center">
-              <p className="text-gray-600">No sessions logged yet</p>
+              <p className="text-neutral-400 font-semibold">No sessions logged yet</p>
             </div>
           )}
         </div>

@@ -89,19 +89,19 @@ const PhotoPage: React.FC = () => {
   });
 
   return (
-    <div className="px-4 pt-6 pb-32">
-      <h1 className="section-title">Progress Photos</h1>
+    <div className="px-4 md:px-6 pt-6 pb-8 space-y-6">
+      <h1 className="section-title">📸 Progress Photos</h1>
 
       {/* Upload/Camera Controls */}
-      <div className="flex gap-3 mb-6">
+      <div className="flex gap-3">
         <button
           onClick={() => fileInputRef.current?.click()}
-          className="btn-primary flex-1"
+          className="btn-primary flex-1 font-black uppercase tracking-tight"
         >
-          📤 Upload Photo
+          📤 Upload
         </button>
-        <button onClick={startCamera} className="btn-primary flex-1">
-          📷 Take Photo
+        <button onClick={startCamera} className="btn-primary flex-1 font-black uppercase tracking-tight">
+          📷 Camera
         </button>
       </div>
 
@@ -115,12 +115,12 @@ const PhotoPage: React.FC = () => {
 
       {/* Camera View */}
       {showCamera && (
-        <div className="card p-4 mb-6">
+        <div className="card-primary card p-5 space-y-4 animate-pop">
           <video
             ref={videoRef}
             autoPlay
             playsInline
-            className="w-full rounded-lg mb-4 bg-black"
+            className="w-full rounded-lg bg-black aspect-square object-cover"
           />
           <canvas ref={canvasRef} className="hidden" />
 
@@ -128,20 +128,20 @@ const PhotoPage: React.FC = () => {
             placeholder="Add notes (optional)"
             value={notes}
             onChange={e => setNotes(e.target.value)}
-            className="input mb-4"
+            className="input bg-neutral-800 text-white placeholder-neutral-500 border-primary-500"
             rows={2}
           />
 
           <div className="flex gap-3">
             <button
               onClick={handleCameraCapture}
-              className="btn-primary flex-1"
+              className="btn-primary flex-1 font-black uppercase tracking-tight"
             >
               ✓ Capture
             </button>
             <button
               onClick={stopCamera}
-              className="btn-secondary flex-1"
+              className="btn-secondary flex-1 font-black uppercase tracking-tight"
             >
               ✕ Cancel
             </button>
@@ -150,35 +150,38 @@ const PhotoPage: React.FC = () => {
       )}
 
       {/* Photos Gallery */}
-      <div>
+      <div className="space-y-6">
         {Object.entries(photosByMonth).length > 0 ? (
-          Object.entries(photosByMonth).map(([month, monthPhotos]) => (
-            <div key={month} className="mb-8">
-              <h3 className="section-subtitle text-primary-600">{month}</h3>
-              <div className="grid grid-cols-2 gap-4">
-                {monthPhotos.map(photo => (
+          Object.entries(photosByMonth).map(([month, monthPhotos], monthIdx) => (
+            <div key={month} className="space-y-3">
+              <h3 className="section-subtitle">
+                <span>📅</span> {month}
+              </h3>
+              <div className="grid grid-cols-2 gap-3">
+                {monthPhotos.map((photo, photoIdx) => (
                   <div
                     key={photo.id}
-                    className="card overflow-hidden hover:shadow-lg transition-shadow group"
+                    className="card overflow-hidden group animate-pop"
+                    style={{ animationDelay: `${(monthIdx * 0.1) + (photoIdx * 0.05)}s` }}
                   >
-                    <div className="relative bg-gray-200 aspect-square">
+                    <div className="relative bg-neutral-700 aspect-square">
                       <img
                         src={photo.imageData}
                         alt="Progress photo"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <button
                         onClick={() => deletePhoto(photo.id)}
-                        className="absolute top-2 right-2 bg-danger-600 text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute top-2 right-2 bg-danger-600 hover:bg-danger-700 text-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity font-black text-sm"
                         aria-label="Delete photo"
                       >
                         ✕
                       </button>
                     </div>
-                    <div className="p-3">
-                      <p className="text-xs text-gray-600">{formatDate(photo.date)}</p>
+                    <div className="p-3 bg-neutral-800">
+                      <p className="text-xs text-neutral-400 font-semibold">{formatDate(photo.date)}</p>
                       {photo.notes && (
-                        <p className="text-sm text-gray-800 mt-1">{photo.notes}</p>
+                        <p className="text-sm text-white mt-1 font-semibold">{photo.notes}</p>
                       )}
                     </div>
                   </div>
@@ -187,9 +190,10 @@ const PhotoPage: React.FC = () => {
             </div>
           ))
         ) : (
-          <div className="card p-12 text-center">
-            <p className="text-gray-600">📸 No progress photos yet</p>
-            <p className="text-sm text-gray-500 mt-2">
+          <div className="card p-12 text-center space-y-3">
+            <p className="text-3xl">📸</p>
+            <p className="text-neutral-400 font-semibold">No progress photos yet</p>
+            <p className="text-sm text-neutral-500">
               Start uploading photos to track your visual transformation
             </p>
           </div>
