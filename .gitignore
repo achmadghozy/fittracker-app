@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.local
+.DS_Store
+*.log
+.vscode/settings.json
+.idea
+.idea/
+.pwa-manifest.json
+
+# Generated
+android/
+ios/
